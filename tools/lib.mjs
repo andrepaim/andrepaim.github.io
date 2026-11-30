@@ -6,7 +6,9 @@ import { homedir } from "node:os";
 import { extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The repository, and the folder that is published (site/).
+export const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const root = join(repo, "site");
 
 // Playwright is not a dependency of this site: use an installed copy (with Chromium).
 // PLAYWRIGHT_DIR overrides the default location.
@@ -25,7 +27,8 @@ const types = {
 export function serve(port) {
   const server = createServer(async (req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
-    let file = join(root, path);
+    // tools/ is not published: serve it from the repository so tools/og.html can be drawn.
+    let file = path.startsWith("/tools/") ? join(repo, path) : join(root, path);
     try {
       if ((await stat(file)).isDirectory()) file = join(file, "index.html");
       const body = await readFile(file);

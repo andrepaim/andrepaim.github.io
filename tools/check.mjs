@@ -6,7 +6,7 @@
 // Run: node tools/check.mjs   (exits 1 on any failure)
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { loadPlaywright, root, serve } from "./lib.mjs";
+import { loadPlaywright, repo, root, serve } from "./lib.mjs";
 
 const port = 8141;
 const origin = `http://127.0.0.1:${port}`;
@@ -32,7 +32,7 @@ const fail = (msg) => { failures.push(msg); console.log("FAIL", msg); };
 const server = await serve(port);
 const { chromium } = loadPlaywright();
 const browser = await chromium.launch();
-await mkdir(join(root, ".review"), { recursive: true });
+await mkdir(join(repo, ".review"), { recursive: true });
 
 try {
   for (const path of ["/", "/no-such-page"]) {
@@ -102,7 +102,7 @@ try {
           }
         }
         if (shots.has(String(width))) {
-          await page.screenshot({ path: join(root, ".review", `${name}-${width}-${scheme}.png`), fullPage: true });
+          await page.screenshot({ path: join(repo, ".review", `${name}-${width}-${scheme}.png`), fullPage: true });
         }
         await context.close();
       }
