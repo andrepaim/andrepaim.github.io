@@ -1,0 +1,82 @@
+/* andrepaim.github.io: one style sheet for index.html and 404.html. */
+@font-face {
+  font-family: "Newsreader"; src: url("/fonts/newsreader.woff2") format("woff2");
+  font-style: normal; font-weight: 200 800; font-display: swap;
+}
+@font-face {
+  font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2");
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fafaf9; --ink: #1c1c1e; --soft: #5d5d62; --rule: #e2e2df; --line: #b9b9bd; --ring: rgb(0 0 0 / 9%);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141415; --ink: #ececea; --soft: #a5a5aa; --rule: #2b2b2e; --line: #5a5a60; --ring: rgb(255 255 255 / 10%) }
+}
+
+*, *::before, *::after { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans) }
+h1, h2, h3, p, ul { margin: 0 }
+ul { padding: 0; list-style: none }
+img { display: block }
+a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .22em }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+.page { width: min(41rem, 100% - 2 * var(--gutter)); margin-inline: auto }
+
+/* The top block: picture, name, what he builds, where, and the profiles. */
+.intro { padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2.25rem, 5vw, 3.5rem) }
+.portrait { width: 160px; height: 160px; border-radius: 50%; outline: 1px solid var(--ring); outline-offset: -1px; margin-bottom: 1.75rem }
+h1 { font: 460 clamp(2.25rem, 5.5vw, 2.875rem)/1.05 var(--serif); letter-spacing: -.02em; font-optical-sizing: auto; text-wrap: balance }
+.descriptor { margin-top: .7rem; color: var(--soft); font-size: 1.125rem; line-height: 1.5; text-wrap: balance }
+.where { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.1rem; margin-top: 1.1rem; font-size: .9375rem }
+.where .city { color: var(--soft) }
+.profiles { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-weight: 500 }
+
+/* Sections: a short label, then the content. */
+section { padding-block: 2.25rem; border-top: 1px solid var(--rule) }
+h2 { margin-bottom: 1.25rem; color: var(--soft); font-size: .875rem; font-weight: 500; letter-spacing: .01em }
+.about p { max-width: 36rem; font-size: 1.125rem; line-height: 1.65; text-wrap: pretty }
+.about p + p { margin-top: .9rem }
+
+/* Projects: one <li class="project"> each; copy a block to add one. */
+.projects { display: grid; gap: 2.25rem }
+.project { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start }
+.project > * { grid-column: 2 }
+.project .icon { grid-column: 1; grid-row: 1 / span 5; width: 3rem; height: 3rem; object-fit: contain; margin-top: .1rem }
+.project h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: -.005em }
+.project .platform { margin-top: .1rem; color: var(--soft); font-size: .875rem; line-height: 1.4 }
+.project .tagline { margin-top: .7rem; font: 460 1.375rem/1.3 var(--serif); letter-spacing: -.01em; text-wrap: balance }
+.project .what { margin-top: .4rem; color: var(--soft); text-wrap: pretty }
+.project .links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .75rem; font-size: .9375rem; font-weight: 500 }
+
+/* Also: smaller repositories, one line each. */
+.also { display: grid; gap: 1rem }
+.also li { color: var(--soft); text-wrap: pretty }
+.also li > a:first-child { color: var(--ink); font-weight: 600; margin-right: .35rem }
+.also .more a { color: var(--ink); font-weight: 500 }
+
+footer { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: .875rem }
+
+/* 404 */
+.missing { padding-block: clamp(4rem, 14vw, 9rem) 4rem }
+.missing p { margin-top: 1rem; color: var(--soft); font-size: 1.125rem }
+.missing .home { margin-top: 1.5rem; color: var(--ink); font-weight: 500 }
+
+@media (max-width: 34rem) {
+  .portrait { width: 128px; height: 128px; margin-bottom: 1.5rem }
+  /* Phones: the icon beside the name only, the rest at full width. */
+  .project { column-gap: .9rem; grid-template-columns: 2.5rem minmax(0, 1fr) }
+  .project > * { grid-column: 1 / -1 }
+  .project .icon { grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; align-self: center; margin-top: 0 }
+  .project h3, .project .platform { grid-column: 2 }
+  .project .tagline { font-size: 1.25rem }
+}

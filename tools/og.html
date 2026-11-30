@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Share image</title>
+  <!-- The 1200 x 630 share image. tools/images.mjs screenshots this page into og.png. -->
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root { color-scheme: light; --paper: #fafaf9; --ink: #1c1c1e; --soft: #5d5d62; --rule: #e2e2df; --ring: rgb(0 0 0 / 9%) }
+    html, body { width: 1200px; height: 630px; overflow: hidden }
+    body { display: grid; grid-template-columns: 280px 1fr; align-items: center; gap: 72px; padding: 0 112px; background: var(--paper) }
+    img { width: 280px; height: 280px; border-radius: 50%; outline: 1px solid var(--ring); outline-offset: -1px }
+    h1 { font-size: 68px; line-height: 1.04; white-space: nowrap }
+    p { margin-top: 22px; color: var(--soft); font-size: 34px; line-height: 1.35; text-wrap: balance }
+    .site { margin-top: 44px; color: var(--soft); font-size: 24px; font-weight: 500 }
+  </style>
+</head>
+<body>
+  <img src="/images/avatar-460.jpg" alt="">
+  <div>
+    <h1>Andre Paim Lemos</h1>
+    <p>Tools that put AI beside what you read, listen to and look up.</p>
+    <p class="site">andrepaim.github.io</p>
+  </div>
+</body>
+</html>
