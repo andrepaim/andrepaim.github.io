@@ -19,6 +19,7 @@ const allowed = new Set([
   "https://andrepaim.github.io/contextual-dictionary/",
   "https://chromewebstore.google.com/detail/contextual-dictionary/jdjkhefpmejijkjdknchpnghijibnali",
   "https://github.com/andrepaim/contextual-dictionary",
+  "https://galo-routine-spark.web.app/", "https://github.com/andrepaim/galo-routine/releases", "https://github.com/andrepaim/galo-routine",
   "https://github.com/andrepaim/sense-model", "https://huggingface.co/andrepaim/Ettin-150m-WSD-wiktionary",
   "https://huggingface.co/datasets/andrepaim/wiktionary-wsd",
   "https://github.com/andrepaim/deskflip", "https://github.com/andrepaim/dotfiles",
