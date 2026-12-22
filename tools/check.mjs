@@ -16,6 +16,7 @@ const allowed = new Set([
   "https://github.com/andrepaim", "https://www.linkedin.com/in/andrepaimlemos/", "https://huggingface.co/andrepaim",
   "https://andrepaim.github.io/distillpod/", "https://github.com/andrepaim/distillpod/releases", "https://github.com/andrepaim/distillpod",
   "https://github.com/andrepaim/saldo/releases", "https://github.com/andrepaim/saldo",
+  "https://github.com/andrepaim/libretto/releases", "https://github.com/andrepaim/libretto",
   "https://github.com/andrepaim/pdfpal/releases", "https://github.com/andrepaim/pdfpal",
   "https://andrepaim.github.io/contextual-dictionary/",
   "https://chromewebstore.google.com/detail/contextual-dictionary/jdjkhefpmejijkjdknchpnghijibnali",
